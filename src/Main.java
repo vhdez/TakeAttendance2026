@@ -1,41 +1,35 @@
+import java.util.ArrayList;
+
 class Main {
 
 	// Methods
-	public static void main(String[] args) { // functions ---> NOW: functions are also methods
+	static void main(String[] args) { // functions ---> NOW: functions are also methods
 		// Construct
-		Student student1 = new Student();  // object construction
-		// Set values in fields
-		student1.name = "Aquil";
-		student1.grade = 12;
-		// Call a method.
-		student1.announcePresent();
-
-		Student student2 = new Student();  // object
-		student2.name = "Cesia";
-		student2.grade = 11;
-		student2.announcePresent();
-
-		Student student3 = new Student();  // object
-		student3.name = "Jack";
-		student3.grade = 12;
-		student3.announcePresent();
-
-		Student student4 = new Student();  // object
-		student4.name = "Elena";
-		student4.grade = 11;
-		student4.announcePresent();
-		//student4.takeAttendance();
+		Student student1 = new Student("Aquil", 12, 2348572398237593802L);  // object construction
+		Student student2 = new Student("Cesia", 11,0L);  // object
+		Student student3 = new Student("Jack", 12, 2457567699434L);  // object
+		Student student4 = new Student("Elena",11, 999999966666999L);  // object
 
 		Teacher mrH = new Teacher();  // object
 		mrH.name = "Mr. Hernandez";
 		mrH.classTaught = "Advanced Computer Science";
+		mrH.allStudents.add(student1);
+		mrH.allStudents.add(student2);
+		mrH.allStudents.add(student3);
+		mrH.allStudents.add(student4);
 
-		mrH.myFavoriteStudent = student1;
+		Teacher mrReddy = new Teacher();  // object
+		mrReddy.name = "Mr. Reddy";
+
 		student1.myTeacher = mrH;
 		student2.myTeacher = mrH;
 		student3.myTeacher = mrH;
 		student4.myTeacher = mrH;
 
+		//student1.announcePresent();
+		student2.announcePresent();
+		student3.announcePresent();
+		student4.announcePresent();
 		mrH.greetStudents();
 		mrH.takeAttendance();
 		mrH.collectHW();
@@ -45,5 +39,10 @@ class Main {
 		student4.turnInHomework();
 		mrH.giveLesson();
 		student2.askBathroom();
+
+		mrReddy.giveLesson();
+		mrReddy.collectDues(student3);
+		mrReddy.collectDues(student1);
+
 	}
 }

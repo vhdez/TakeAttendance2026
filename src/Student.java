@@ -1,17 +1,32 @@
-public class Student {
+class Student {
     // Fields
     String name;
     boolean present = false;
     int grade;// 9,  , 10, 11,11.5, 12
-    char score1 = 'A';
-    String score2 = "A+ and B+";
+    private long creditCardNumber = 1234567890123456L;
     Teacher myTeacher;
+
+    // Constructor
+    Student(String myName, int myGrade, long myCC) {
+        name = myName;
+        grade = myGrade;
+        creditCardNumber = myCC;
+    }
+
+    // Getter//Setter method
+    long getCreditCardNumber(Teacher id) {
+        // check for Security here!
+        if (id.name.equalsIgnoreCase("Mr. Reddy")) {
+            return creditCardNumber;
+        } else {
+            return 11111111111L;
+        }
+    }
 
     // Methods
     void announcePresent() {
         present = true;
-        String lowerCaseScore = score2.toLowerCase();
-        System.out.println(name + " grade " + lowerCaseScore + " is present!");
+        System.out.println(name + " grade " + grade + " is present!");
     }
 
     void turnInHomework() {
