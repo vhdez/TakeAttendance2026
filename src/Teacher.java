@@ -1,16 +1,22 @@
 import java.util.ArrayList;
 
-class Teacher {
+class Teacher extends SchoolPerson{
     // Fields
-    String name;
     String classTaught = "Math";
     int studentsPresent;
-    ArrayList<Student> allStudents = new ArrayList<>();
+    ArrayList<Student> allStudents;
+
+    public Teacher(String name, String classTaught, int studentsPresent, ArrayList<Student> allStudents) {
+        this.name = name;
+        this.classTaught = classTaught;
+        this.studentsPresent = studentsPresent;
+        this.allStudents = new ArrayList<>();;
+    }
 
     void greetStudents() {
         for (Student eachStudent: allStudents) {
-            if (eachStudent.present) {
-                System.out.println(name + " says: Hello " + eachStudent.name + "!");
+            if (eachStudent.isPresent()) {
+                System.out.println(name + " says: Hello " + eachStudent.getName() + "!");
             }
         }
     }
@@ -18,7 +24,7 @@ class Teacher {
     // Methods
     void takeAttendance() {
         for (Student eachStudent: allStudents) {
-            if (eachStudent.present){
+            if (eachStudent.isPresent()){
                 studentsPresent = studentsPresent + 1;
             }
         }
@@ -33,7 +39,7 @@ class Teacher {
         System.out.println(name + " says: Let's learn about... " + classTaught);
         if (this.name.equalsIgnoreCase("Mr. Hernandez")){
             Student sadStudent = allStudents.get(0);
-            System.out.println("HAHA  I CAN steal " + sadStudent.name + "'s CC");
+            System.out.println("HAHA  I CAN steal " + sadStudent.getName() + "'s CC");
             this.goesShoppingOnline(sadStudent.getCreditCardNumber(this));
         }
     }
@@ -47,6 +53,7 @@ class Teacher {
     }
 
     void collectDues(Student aStudent) {
-        System.out.println(name + " collected dues from " + aStudent.name + " using credit card " + aStudent.getCreditCardNumber(this));
+        System.out.println(name + " collected dues from " + aStudent.getName() + " using credit card " + aStudent.getCreditCardNumber(this));
     }
+
 }
